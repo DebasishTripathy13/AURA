@@ -134,8 +134,8 @@ Aura is the first implementation of **Latent Cognitive Elicitation (LCE)**, our 
 
 ```bash
 # 1. Clone
-git clone https://github.com/DebasishTripathy13/aura.git
-cd aura
+git clone https://github.com/DebasishTripathy13/AURA.git
+cd AURA
 
 # 2. Configure
 cp .env.example .env
