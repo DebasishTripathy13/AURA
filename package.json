@@ -1,0 +1,13 @@
+{
+  "name": "aura-desktop-companion",
+  "version": "1.0.0",
+  "description": "Aura — 3D AI Desktop Companion powered by Gemini 3",
+  "private": true,
+  "scripts": {
+    "start": "bash start.sh",
+    "backend": "cd backend && source venv/bin/activate && python main.py",
+    "frontend": "cd frontend && npx electron ."
+  },
+  "keywords": ["gemini-3", "ai-companion", "electron", "3d", "hackathon"],
+  "license": "MIT"
+}

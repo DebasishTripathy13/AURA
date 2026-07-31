@@ -1,0 +1,25 @@
+google-genai>=1.14.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+websockets>=14.0
+python-dotenv>=1.0.0
+mss>=9.0.0
+pillow>=11.0.0
+pydantic>=2.10.0
+aiofiles>=24.0.0
+faster-whisper>=1.1.0
+# Real biometric speaker verification (d-vector embeddings) for voice enrollment.
+# NOTE: webrtcvad needs a C compiler; if it fails, `CC=gcc pip install webrtcvad`.
+resemblyzer>=0.1.4
+webrtcvad>=2.0.10
+numpy>=1.26.0
+opencv-python>=4.10.0
+qwen-tts>=0.1.0
+soundfile>=0.12.0
+
+# Multi-provider LLM support (Hermes-inspired)
+openai>=1.30.0          # OpenAI + OpenRouter compatible
+anthropic>=0.40.0       # Anthropic Claude
+
+# ElevenLabs TTS (OpenClaw-inspired multi-TTS)
+aiohttp>=3.10.0         # async HTTP for ElevenLabs API

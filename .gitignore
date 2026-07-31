@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+env/
+
+# Environment
+.env
+*.env.local
+
+# Build
+dist/
+build/
+out/
+
+# Electron
+frontend/out/
+
+# Python
+*.egg-info/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Screenshots cache
+backend/screenshots/
+
+# Vendored external dependency (Microsoft VibeVoice) — clone separately per README, not ours to ship
+VibeVoice/
+
+# Generated benchmark output, not source
+backend/tts_benchmark_output/
+
+# Unrelated scratch files, not part of the project
+backend/1
+backend/jai_shri_ram.txt
+backend/potted_milk_tea_recipe.md
+backend/quantum_computing_research.md
+backend/artificial_general_intelligence_research_pro.md
+backend/benefits_of_ai_research.md
+
+
+# Local runtime state / personal memory — generated, not source
+.aura/

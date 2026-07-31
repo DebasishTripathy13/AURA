@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+    :root {
+      --aura:      #7c6fff;
+      --aura-2:    #5b8fff;
+      --aura-soft: rgba(124, 111, 255, 0.10);
+      --aura-glow: rgba(124, 111, 255, 0.30);
+      --bg:        #07070f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Main frame ─────────────────────────────────────────── */
+    #companion-frame {
+      position: relative;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      -webkit-app-region: drag;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* ─── Video / Orb area ───────────────────────────────────── */
+    #media-area {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    #video-container {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    #video-container video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+      position: absolute;
+      inset: 0;
+    }
+    #video-container video.active { opacity: 1; }
+
+    #vrm-container {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: none;             /* shown only for VRM (type:'vrm') packs */
+    }
+    body.vrm-mode #vrm-container { display: block; }
+    body.vrm-mode #video-container,
+    body.vrm-mode #orb-layer { display: none; }
+
+    #orb-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+    body.video-mode #orb-layer { display: none; }
+    body.video-mode #video-container { z-index: 2; }
+
+    /* Ambient glow behind orb */
+    #media-area::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 55%, rgba(124,111,255,0.08) 0%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Top vignette */
+    #top-vignette {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(7,7,15,0.55), transparent);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Bottom vignette */
+    #bottom-vignette {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 90px;
+      background: linear-gradient(to top,
+        rgba(7,7,15,1) 0%,
+        rgba(7,7,15,0.5) 55%,
+        transparent 100%
+      );
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* ─── Glow border ────────────────────────────────────────── */
+    #glow-border {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      border: 1px solid var(--aura-glow);
+      box-shadow:
+        0 0 24px var(--aura-soft),
+        0 0 60px rgba(124,111,255,0.03),
+        inset 0 0 20px rgba(124,111,255,0.04);
+      pointer-events: none;
+      z-index: 20;
+      transition: border-color 1s ease, box-shadow 1s ease;
+      animation: border-breathe 4.5s ease-in-out infinite;
+    }
+    @keyframes border-breathe {
+      0%,100% { opacity: 0.65; }
+      50%      { opacity: 1; }
+    }
+
+    /* ─── Bottom bar ─────────────────────────────────────────── */
+    #bottom-bar {
+      position: relative;
+      z-index: 10;
+      padding: 7px 13px 9px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(7, 7, 15, 0.96);
+    }
+
+    /* Mood dot */
+    #mood-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--aura);
+      box-shadow: 0 0 8px var(--aura);
+      transition: all 0.8s ease;
+      flex-shrink: 0;
+    }
+
+    /* Name */
+    #name-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #a899ff, #7ec8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Mood */
+    #mood-label {
+      margin-left: auto;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      transition: all 0.6s ease;
+    }
+
+    /* ─── Speech bubble ──────────────────────────────────────── */
+    #speech-bubble {
+      position: absolute;
+      bottom: 52px;
+      left: 9px;
+      right: 9px;
+      z-index: 25;
+
+      background: rgba(10, 10, 22, 0.88);
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+
+      border: 1px solid rgba(124,111,255,0.18);
+      border-radius: 14px;
+      padding: 9px 13px;
+
+      opacity: 0;
+      transform: translateY(5px) scale(0.97);
+      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      pointer-events: none;
+      -webkit-app-region: no-drag;
+    }
+    #speech-bubble.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Gradient top line */
+    #speech-bubble::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 18%; right: 18%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--aura-glow), transparent);
+      border-radius: 1px;
+    }
+
+    #bubble-text {
+      color: rgba(220, 225, 245, 0.88);
+      font-size: 11.5px;
+      font-weight: 300;
+      line-height: 1.6;
+      max-height: 54px;
+      overflow: hidden;
+      word-break: break-word;
+      letter-spacing: 0.1px;
+    }
+  </style>
+</head>
+<body>
+  <div id="companion-frame">
+    <div id="media-area">
+      <div id="video-container"></div>
+      <div id="vrm-container"></div>
+      <div id="orb-layer"></div>
+      <div id="top-vignette"></div>
+      <div id="bottom-vignette"></div>
+    </div>
+
+    <div id="bottom-bar">
+      <div id="mood-dot"></div>
+      <span id="name-label">Aura</span>
+      <span id="mood-label">idle</span>
+    </div>
+
+    <div id="glow-border"></div>
+  </div>
+
+  <div id="speech-bubble">
+    <div id="bubble-text"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Character-pack (DLC) system: loader → installed index → pack manifests -->
+  <script src="pack-loader.js"></script>
+  <script src="../assets/packs/index.js"></script>
+  <script src="../assets/packs/default.pack.js"></script>
+  <!-- Open-source VRM avatar renderer (loaded for type:'vrm' packs) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.4.0/lib/three-vrm.module.min.js"
+    }
+  }
+  </script>
+  <script type="module" src="vrm-renderer.js"></script>
+  <script src="companion.js"></script>
+</body>
+</html>

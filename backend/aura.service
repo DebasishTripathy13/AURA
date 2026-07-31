@@ -1,0 +1,28 @@
+[Unit]
+Description=Aura AI Companion Backend
+Documentation=https://github.com/YOUR_USERNAME/aura
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=%h/Desktop/aura/backend
+EnvironmentFile=%h/Desktop/aura/.env
+ExecStart=%h/Desktop/aura/backend/venv/bin/python main.py
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=aura
+
+# Resource limits
+MemoryMax=4G
+CPUQuota=200%
+
+# Security hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target
